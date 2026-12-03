@@ -14,4 +14,4 @@ Welkom op mijn GitHub! Ik ben bezig met leren programmeren en bouw hier aan mijn
 
 ## Contact
 - **E-mail:** cesconoce07@gmail.com
-- **Portfolio Website:** [Bekijk mijn website](](https://cesco745.github.io/Cesco-Noce/)
+- **Portfolio Website:** Bekijk mijn website https://cesco745.github.io/Cesco-Noce/

@@ -13,20 +13,25 @@
 		<meta name="keywords" content="RadioGaga, Muziek, Playlist">
 		<meta name="copyright" content="copyright">
 		<title>RadioGAGA</title>
+		<style>
+			.rg-hidden {
+				display: none !important;
+			}
+		</style>
 	</head>
 
 	<body id="top">
 		<header>
 			<nav>
 				<ul>
-					<li><a href="#top">Home</a></li>
+					<li><a href="#top" data-rg-view="home">Home</a></li>
 					<li><a href="playlist.html">playlist</a></li>
 					<li><a href="formulier.html">Formulier</a></li>
-					<li><a href="#contact">Contact</a></li>
+					<li><a href="#contact" data-rg-view="contact">Contact</a></li>
 				</ul>
 			</nav>
 			<div id="logo">
-				<a href="#top">
+				<a href="#top" data-rg-view="home">
 					<img width="200" src="Images/logo.png" alt="het logo">
 				</a>
 			</div>
@@ -36,14 +41,14 @@
 			<section id="home" aria-label="Home">
 				<div id="disc">
 					<div id="center">
-						<a href="#top" aria-label="RadioGAGA">
+						<a href="#top" data-rg-view="home" aria-label="RadioGAGA">
 							<img src="Images/logo.png" alt="het logo" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
 						</a>
 					</div>
 				</div>
 
 				<div id="pager">
-					<a id="vorige" href="#contact" aria-label="Vorige: Contact" style="position:fixed;top:45%;left:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
+					<a id="vorige" href="#contact" data-rg-view="contact" aria-label="Vorige: Contact" style="position:fixed;top:45%;left:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
 					<a id="volgende" href="playlist.html" aria-label="Volgende: Playlist" style="position:fixed;top:45%;right:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&gt;</a>
 				</div>
 			</section>
@@ -72,5 +77,34 @@
 			</div>
 			<p style="margin:0;">copyright &copy; 2017 <i>Ontworpen door: Cesco</i> — alle rechten voorbehouden.</p>
 		</footer>
+
+		<script>
+			(function () {
+				var homeSection = document.getElementById("home");
+				var contactSection = document.getElementById("contact");
+
+				function showView(view) {
+					var isContact = view === "contact";
+					homeSection.classList.toggle("rg-hidden", isContact);
+					contactSection.classList.toggle("rg-hidden", !isContact);
+				}
+
+				document.addEventListener("click", function (event) {
+					var trigger = event.target.closest("[data-rg-view]");
+					if (!trigger) return;
+					event.preventDefault();
+					var targetView = trigger.getAttribute("data-rg-view");
+					showView(targetView);
+					window.location.hash = targetView === "contact" ? "#contact" : "#top";
+					window.scrollTo(0, 0);
+				});
+
+				window.addEventListener("hashchange", function () {
+					showView(window.location.hash === "#contact" ? "contact" : "home");
+				});
+
+				showView(window.location.hash === "#contact" ? "contact" : "home");
+			})();
+		</script>
 	</body>
 </html>

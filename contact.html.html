@@ -13,11 +13,6 @@
 		<meta name="keywords" content="RadioGaga, Muziek, Playlist">
 		<meta name="copyright" content="copyright">
 		<title>RadioGAGA</title>
-		<style>
-			.rg-hidden {
-				display: none !important;
-			}
-		</style>
 	</head>
 
 	<body id="top">
@@ -80,13 +75,25 @@
 
 		<script>
 			(function () {
-				var homeSection = document.getElementById("home");
-				var contactSection = document.getElementById("contact");
+				var discEl = document.getElementById("disc");
+				var contactEl = document.getElementById("contact");
 
-				function showView(view) {
+				function applyView(view) {
 					var isContact = view === "contact";
-					homeSection.classList.toggle("rg-hidden", isContact);
-					contactSection.classList.toggle("rg-hidden", !isContact);
+					if (discEl) {
+						if (isContact) {
+							discEl.style.setProperty("display", "none", "important");
+						} else {
+							discEl.style.removeProperty("display");
+						}
+					}
+					if (contactEl) {
+						if (isContact) {
+							contactEl.style.removeProperty("display");
+						} else {
+							contactEl.style.setProperty("display", "none", "important");
+						}
+					}
 				}
 
 				document.addEventListener("click", function (event) {
@@ -94,16 +101,16 @@
 					if (!trigger) return;
 					event.preventDefault();
 					var targetView = trigger.getAttribute("data-rg-view");
-					showView(targetView);
-					window.location.hash = targetView === "contact" ? "#contact" : "#top";
+					applyView(targetView);
+					history.replaceState(null, "", targetView === "contact" ? "#contact" : "#top");
 					window.scrollTo(0, 0);
 				});
 
 				window.addEventListener("hashchange", function () {
-					showView(window.location.hash === "#contact" ? "contact" : "home");
+					applyView(window.location.hash === "#contact" ? "contact" : "home");
 				});
 
-				showView(window.location.hash === "#contact" ? "contact" : "home");
+				applyView(window.location.hash === "#contact" ? "contact" : "home");
 			})();
 		</script>
 	</body>

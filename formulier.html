@@ -20,9 +20,9 @@
 			<nav aria-label="Hoofdmenu">
 				<ul>
 					<li><a href="contact.html.html">Home</a></li>
-					<li><a href="playlist.html">Playlist</a></li>
+					<li><a href="playlist.html">playlist</a></li>
 					<li><a href="formulier.html">Formulier</a></li>
-					<li><a href="contact.html">Contact</a></li>
+					<li><a href="contact.html.html#contact">Contact</a></li>
 				</ul>
 			</nav>
 			<div id="logo">
@@ -70,23 +70,23 @@
 
 					<div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;padding:0 10%;">
 						<a href="playlist.html" style="display:inline-block;padding:10px 22px;background:#ffffff;color:#111827;font-weight:bold;font-size:1.2rem;text-decoration:none;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,0.35);">&lt; Vorige</a>
-						<a href="contact.html" style="display:inline-block;padding:10px 22px;background:#ffffff;color:#111827;font-weight:bold;font-size:1.2rem;text-decoration:none;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,0.35);">Volgende &gt;</a>
+						<a href="contact.html.html#contact" style="display:inline-block;padding:10px 22px;background:#ffffff;color:#111827;font-weight:bold;font-size:1.2rem;text-decoration:none;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,0.35);">Volgende &gt;</a>
 					</div>
 				</fieldset>
 				<input type="submit" id="verzend" name="verzend" value="verzend">
 			</form>
 		</main>
 
-		<footer style="position:fixed;bottom:0;left:0;right:0;width:100%;padding:12px 10px;text-align:center;z-index:3;">
-			<div class="social-links" style="display:flex;flex-direction:row;justify-content:center;align-items:center;gap:16px;width:100%;margin-bottom:6px;">
-				<a href="#top" aria-label="Twitter" style="display:inline-flex;align-items:center;justify-content:center;width:auto;">
-					<img src="Images/twitter.png" alt="Twitter" style="width:32px;height:32px;object-fit:contain;display:block;">
+		<footer style="position:fixed;bottom:0;left:0;right:0;width:100%;padding:12px 10px;text-align:center;z-index:50;pointer-events:auto;">
+			<div class="social-links" style="position:relative;z-index:51;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:16px;width:100%;margin-bottom:6px;">
+				<a href="https://x.com" aria-label="Twitter" style="position:relative;z-index:52;display:inline-flex;align-items:center;justify-content:center;width:auto;cursor:pointer;">
+					<img src="Images/twitter.png" alt="Twitter" style="width:32px;height:32px;object-fit:contain;display:block;pointer-events:none;">
 				</a>
-				<a href="#top" aria-label="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:auto;">
-					<img src="Images/youtube.png" alt="YouTube" style="width:32px;height:32px;object-fit:contain;display:block;">
+				<a href="https://www.youtube.com" aria-label="YouTube" style="position:relative;z-index:52;display:inline-flex;align-items:center;justify-content:center;width:auto;cursor:pointer;">
+					<img src="Images/youtube.png" alt="YouTube" style="width:32px;height:32px;object-fit:contain;display:block;pointer-events:none;">
 				</a>
-				<a href="#top" aria-label="Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:auto;">
-					<img src="Images/facebook.png" alt="Facebook" style="width:32px;height:32px;object-fit:contain;display:block;">
+				<a href="https://www.facebook.com" aria-label="Facebook" style="position:relative;z-index:52;display:inline-flex;align-items:center;justify-content:center;width:auto;cursor:pointer;">
+					<img src="Images/facebook.png" alt="Facebook" style="width:32px;height:32px;object-fit:contain;display:block;pointer-events:none;">
 				</a>
 			</div>
 			<p style="margin:0;">Copyright &copy; 2017 <i>Ontworpen door: Cesco</i> — Alle rechten voorbehouden.</p>

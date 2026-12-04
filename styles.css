@@ -1,13 +1,20 @@
-/* Stijlen voor overmij.html */
+/* Stijlen voor RadioGAGA */
+* {
+	box-sizing: border-box;
+}
+
 html {
-	height: 100%;
+	min-height: 100%;
 	width: 100%;
 	background-color: lightgray;
-	overflow: auto;
+	overflow-x: hidden;
 }
 
 body {
 	margin: 0;
+	padding-bottom: 110px;
+	font-family: system-ui, -apple-system, sans-serif;
+	color: #111827;
 }
 
 h3 {
@@ -17,49 +24,64 @@ h3 {
 
 nav {
 	width: 100%;
+	overflow: hidden;
 }
 
 nav ul {
+	list-style-type: none;
 	text-align: center;
 	margin: 0;
-	padding-left: 0;
+	padding: 0;
 }
 
 nav ul li {
-	list-style-type: none;
 	width: 25%;
 	background: linear-gradient(#9FB3B5, #E3E9EA, #7C9799);
 	float: left;
 }
 
-a {
-	text-decoration: none;
-}
-
 nav ul li a {
-	font-size: 1.7rem;
-	opacity: 0.5;
+	display: block;
+	padding: 0.75rem 0.5rem;
+	font-size: 1.4rem;
+	text-decoration: none;
+	color: #111827;
+	opacity: 0.85;
 }
 
 nav ul li a:hover,
-nav ul li:focus {
+nav ul li a:focus {
 	color: firebrick;
+	opacity: 1;
+}
+
+#logo {
+	text-align: center;
+	margin: 2rem auto 1rem;
+}
+
+#logo img {
+	max-width: 200px;
+	width: 100%;
+	height: auto;
+	display: inline-block;
 }
 
 main {
 	width: 100%;
 	margin: 0;
 	padding-bottom: 3%;
+	text-align: center;
 }
 
 #disc {
 	border-radius: 50%;
 	display: inline-block;
-	opacity: 0.8;
-	width: 400px;
-	height: 400px;
-	margin-top: 10%;
-	background-image: radial-gradient(circle at 45px 45px, grey 0%, black 100%);
+	opacity: 0.9;
+	width: 320px;
+	height: 320px;
+	margin-top: 1.5rem;
+	background-image: radial-gradient(circle at 45px 45px, #6b7280 0%, #111827 100%);
 	animation-name: revolutie;
 	animation-duration: 3s;
 	animation-iteration-count: infinite;
@@ -72,47 +94,48 @@ main {
 }
 
 #center {
-	width: 105px;
-	height: 105px;
+	width: 90px;
+	height: 90px;
 	background: orange;
 	position: relative;
-	top: 37%;
-	left: 37%;
+	top: 36%;
+	left: 36%;
 	display: block;
-	border: 0.5px solid #fff;
+	border: 2px solid #ffffff;
 	border-radius: 50%;
 }
 
 #pager a {
-	font-size: 3rem;
-	font-weight: bolder;
+	display: inline-block;
+	font-size: 2.5rem;
+	font-weight: bold;
 	text-decoration: none;
+	color: #111827;
+	background-color: #ffffff;
 	border-radius: 50%;
-	box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.8);
-	padding-left: 10px;
-	padding-right: 10px;
+	box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.4);
+	padding: 0.1rem 0.85rem;
+	transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-#pager a:hover {
-	opacity: 0.7;
-	font-size: 3.2rem;
-	background-image: linear-gradient(to bottom, hsl(0, 80%, 50%), #bada55);
+#pager a:hover,
+#pager a:focus {
+	transform: scale(1.08);
+	background-color: #f3f4f6;
 }
 
 #vorige {
-	z-index: 1;
-	margin-left: 10px;
+	z-index: 2;
 	position: fixed;
 	top: 45%;
-	left: 4%;
+	left: 3%;
 }
 
 #volgende {
-	z-index: 1;
-	margin-right: 10px;
+	z-index: 2;
 	position: fixed;
 	top: 45%;
-	right: 4%;
+	right: 3%;
 }
 
 footer {
@@ -123,19 +146,32 @@ footer {
 	margin: 0;
 	text-align: center;
 	width: 100%;
-	padding-top: 20px;
-	padding-bottom: 10px;
-	background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+	padding: 12px 10px;
+	background: linear-gradient(to right, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #6366f1, #a855f7);
+	z-index: 3;
+}
+
+.social-links {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 4px;
 }
 
 footer img {
 	margin: 0;
-	width: 4%;
+	width: 32px;
+	height: 32px;
+	object-fit: contain;
+	display: block;
 }
 
 footer p {
 	margin: 0;
-	color: firebrick;
+	font-size: 0.9rem;
+	color: #111827;
+	font-weight: 600;
 }
 
 #albums {
@@ -156,8 +192,8 @@ footer p {
 
 #multimedia {
 	width: 55%;
-	border-radius: 2%;
-	padding-top: 2%;
+	border-radius: 12px;
+	padding: 1.5rem;
 	box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
 	float: left;
 	background-image: linear-gradient(to bottom, hsl(0, 80%, 50%), #bada55);
@@ -165,6 +201,7 @@ footer p {
 
 table {
 	width: 100%;
+	border-collapse: collapse;
 }
 
 table th {
@@ -176,7 +213,7 @@ tbody th:nth-child(odd) {
 }
 
 tbody tr {
-	opacity: 0.6;
+	opacity: 0.85;
 }
 
 audio {
@@ -198,14 +235,15 @@ fieldset {
 	border: solid 2px #009D22;
 	width: 70%;
 	margin: auto;
-	border-radius: 2%;
+	border-radius: 12px;
+	padding: 1.5rem;
 	background-image: linear-gradient(to bottom, hsl(0, 80%, 50%), #bada55);
 }
 
 input, select, textarea {
-	border: solid 1px rgb(0, 0, 0);
+	border: solid 1px #000000;
 	margin: 5px;
-	padding: 5px 30px 5px 50px;
+	padding: 8px 14px;
 	width: 50%;
 	text-align: center;
 	font-size: 1em;
@@ -213,23 +251,25 @@ input, select, textarea {
 }
 
 input:focus, textarea:focus {
-	box-shadow: 6px 6px 10px #2eef1e;
+	outline: none;
+	box-shadow: 0 0 10px #2eef1e;
 }
 
 select {
 	width: 35%;
 }
 
-input[type=date] {
+input[type="date"] {
 	width: 25%;
 }
 
-input[type=checkbox],
-input[type=radio] {
-	width: 4%;
+input[type="checkbox"],
+input[type="radio"] {
+	width: auto;
 }
 
-input[type=submit]:hover {
+input[type="submit"]:hover {
 	opacity: 1;
-	transition: opacity 0.5s linear;
+	cursor: pointer;
+	transition: opacity 0.3s ease;
 }

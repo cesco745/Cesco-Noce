@@ -1,275 +1,124 @@
-/* Stijlen voor RadioGAGA */
-* {
-	box-sizing: border-box;
-}
+<!-- website RadioGaga - Home & Contact -->
+<!DOCTYPE html>
+<html lang="nl">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="styles.css">
+		<link rel="stylesheet" href="responsive.css">
+		<meta name="robots" content="all">
+		<meta name="language" content="Dutch">
+		<meta name="author" content="Omar Abo Mohammad">
+		<meta name="description" content="RadioGaga marketing">
+		<meta name="keywords" content="RadioGaga, Muziek, Playlist">
+		<meta name="copyright" content="copyright">
+		<title>RadioGAGA</title>
+	</head>
 
-html {
-	min-height: 100%;
-	width: 100%;
-	background-color: lightgray;
-	overflow-x: hidden;
-}
+	<body id="top">
+		<header>
+			<nav>
+				<ul>
+					<li><a href="contact.html.html" data-rg-view="home">Home</a></li>
+					<li><a href="playlist.html">playlist</a></li>
+					<li><a href="formulier.html">Formulier</a></li>
+					<li><a href="#contact" data-rg-view="contact">Contact</a></li>
+				</ul>
+			</nav>
+			<div id="logo">
+				<a href="contact.html.html" data-rg-view="home">
+					<img width="200" src="Images/logo.png" alt="het logo">
+				</a>
+			</div>
+		</header>
 
-body {
-	margin: 0;
-	padding-bottom: 110px;
-	font-family: system-ui, -apple-system, sans-serif;
-	color: #111827;
-}
+		<main>
+			<div id="pager">
+				<a id="vorige" href="formulier.html" aria-label="Vorige">&lt;</a>
+				<a id="volgende" href="playlist.html" aria-label="Volgende">&gt;</a>
+			</div>
 
-h3 {
-	margin: 0;
-	box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
-}
+			<section id="home" aria-label="Home">
+				<div id="disc">
+					<div id="center">
+						<a href="contact.html.html" data-rg-view="home" aria-label="RadioGAGA">
+							<img src="Images/logo.png" alt="het logo" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
+						</a>
+					</div>
+				</div>
+			</section>
 
-nav {
-	width: 100%;
-	overflow: hidden;
-}
+			<section id="contact" aria-label="Contact" style="max-width:560px;margin:40px auto 30px;padding:24px;background:#ffffff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);color:#111827;">
+				<h1 style="margin-top:0;">Contact</h1>
+				<p>Heb je een vraag of bericht? Neem contact op via onderstaande gegevens:</p>
+				<p><strong>Naam:</strong> Cesco Noce</p>
+				<p><strong>E-mail:</strong> <a href="mailto:cesconoce07@gmail.com">cesconoce07@gmail.com</a></p>
+				<p><strong>Locatie:</strong> Nederland</p>
+				<p><a href="formulier.html">Ga naar het formulier</a></p>
+			</section>
+		</main>
 
-nav ul {
-	list-style-type: none;
-	text-align: center;
-	margin: 0;
-	padding: 0;
-}
+		<footer>
+			<div class="social-links" style="position:relative;z-index:5;">
+				<a href="https://x.com" aria-label="Twitter">
+					<img src="Images/twitter.png" alt="twitter">
+				</a>
+				<a href="https://www.youtube.com" aria-label="YouTube">
+					<img src="Images/youtube.png" alt="youtube">
+				</a>
+				<a href="https://www.facebook.com" aria-label="Facebook">
+					<img src="Images/facebook.png" alt="facebook">
+				</a>
+			</div>
+			<p>copyright &copy; 2017 <i>Ontworpen door: Cesco</i> — alle rechten voorbehouden.</p>
+		</footer>
 
-nav ul li {
-	width: 25%;
-	background: linear-gradient(#9FB3B5, #E3E9EA, #7C9799);
-	float: left;
-}
+		<script>
+			(function () {
+				var homeSection = document.getElementById("home");
+				var contactSection = document.getElementById("contact");
+				var vorigeBtn = document.getElementById("vorige");
+				var volgendeBtn = document.getElementById("volgende");
 
-nav ul li a {
-	display: block;
-	padding: 0.75rem 0.5rem;
-	font-size: 1.4rem;
-	text-decoration: none;
-	color: #111827;
-	opacity: 0.85;
-}
+				function applyView(view) {
+					var isContact = view === "contact";
 
-nav ul li a:hover,
-nav ul li a:focus {
-	color: firebrick;
-	opacity: 1;
-}
+					if (homeSection) {
+						homeSection.style.setProperty("display", isContact ? "none" : "block", "important");
+					}
+					if (contactSection) {
+						contactSection.style.setProperty("display", isContact ? "block" : "none", "important");
+					}
 
-#logo {
-	text-align: center;
-	margin: 2rem auto 1rem;
-}
+					if (vorigeBtn && volgendeBtn) {
+						if (isContact) {
+							vorigeBtn.setAttribute("href", "formulier.html");
+							volgendeBtn.setAttribute("href", "contact.html.html");
+							volgendeBtn.setAttribute("data-rg-view", "home");
+						} else {
+							vorigeBtn.setAttribute("href", "formulier.html");
+							volgendeBtn.setAttribute("href", "playlist.html");
+							volgendeBtn.removeAttribute("data-rg-view");
+						}
+					}
+				}
 
-#logo img {
-	max-width: 200px;
-	width: 100%;
-	height: auto;
-	display: inline-block;
-}
+				document.addEventListener("click", function (event) {
+					var trigger = event.target.closest("[data-rg-view]");
+					if (!trigger) return;
+					event.preventDefault();
+					var targetView = trigger.getAttribute("data-rg-view");
+					applyView(targetView);
+					history.replaceState(null, "", targetView === "contact" ? "#contact" : "contact.html.html");
+					window.scrollTo(0, 0);
+				});
 
-main {
-	width: 100%;
-	margin: 0;
-	padding-bottom: 3%;
-	text-align: center;
-}
+				window.addEventListener("hashchange", function () {
+					applyView(window.location.hash === "#contact" ? "contact" : "home");
+				});
 
-#disc {
-	border-radius: 50%;
-	display: inline-block;
-	opacity: 0.9;
-	width: 320px;
-	height: 320px;
-	margin-top: 1.5rem;
-	background-image: radial-gradient(circle at 45px 45px, #6b7280 0%, #111827 100%);
-	animation-name: revolutie;
-	animation-duration: 3s;
-	animation-iteration-count: infinite;
-	animation-timing-function: linear;
-}
-
-@keyframes revolutie {
-	from { transform: rotate(0deg); }
-	to { transform: rotate(360deg); }
-}
-
-#center {
-	width: 90px;
-	height: 90px;
-	background: orange;
-	position: relative;
-	top: 36%;
-	left: 36%;
-	display: block;
-	border: 2px solid #ffffff;
-	border-radius: 50%;
-}
-
-#pager a {
-	display: inline-block;
-	font-size: 2.5rem;
-	font-weight: bold;
-	text-decoration: none;
-	color: #111827;
-	background-color: #ffffff;
-	border-radius: 50%;
-	box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.4);
-	padding: 0.1rem 0.85rem;
-	transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-#pager a:hover,
-#pager a:focus {
-	transform: scale(1.08);
-	background-color: #f3f4f6;
-}
-
-#vorige {
-	z-index: 2;
-	position: fixed;
-	top: 45%;
-	left: 3%;
-}
-
-#volgende {
-	z-index: 2;
-	position: fixed;
-	top: 45%;
-	right: 3%;
-}
-
-footer {
-	position: fixed;
-	bottom: 0;
-	right: 0;
-	left: 0;
-	margin: 0;
-	text-align: center;
-	width: 100%;
-	padding: 12px 10px;
-	background: linear-gradient(to right, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #6366f1, #a855f7);
-	z-index: 3;
-}
-
-.social-links {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	gap: 1rem;
-	margin-bottom: 4px;
-}
-
-footer img {
-	margin: 0;
-	width: 32px;
-	height: 32px;
-	object-fit: contain;
-	display: block;
-}
-
-footer p {
-	margin: 0;
-	font-size: 0.9rem;
-	color: #111827;
-	font-weight: 600;
-}
-
-#albums {
-	width: 25%;
-	padding-left: 5%;
-	float: left;
-}
-
-#albums ul li {
-	list-style-type: none;
-}
-
-#albums ul li img {
-	width: 50%;
-	margin-top: 9%;
-	box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
-}
-
-#multimedia {
-	width: 55%;
-	border-radius: 12px;
-	padding: 1.5rem;
-	box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
-	float: left;
-	background-image: linear-gradient(to bottom, hsl(0, 80%, 50%), #bada55);
-}
-
-table {
-	width: 100%;
-	border-collapse: collapse;
-}
-
-table th {
-	text-transform: uppercase;
-}
-
-tbody th:nth-child(odd) {
-	background-color: #868585;
-}
-
-tbody tr {
-	opacity: 0.85;
-}
-
-audio {
-	width: 100%;
-}
-
-form {
-	width: 100%;
-	margin: 0;
-	text-align: center;
-}
-
-legend {
-	font-size: 1.5em;
-	font-weight: bold;
-}
-
-fieldset {
-	border: solid 2px #009D22;
-	width: 70%;
-	margin: auto;
-	border-radius: 12px;
-	padding: 1.5rem;
-	background-image: linear-gradient(to bottom, hsl(0, 80%, 50%), #bada55);
-}
-
-input, select, textarea {
-	border: solid 1px #000000;
-	margin: 5px;
-	padding: 8px 14px;
-	width: 50%;
-	text-align: center;
-	font-size: 1em;
-	border-radius: 5px;
-}
-
-input:focus, textarea:focus {
-	outline: none;
-	box-shadow: 0 0 10px #2eef1e;
-}
-
-select {
-	width: 35%;
-}
-
-input[type="date"] {
-	width: 25%;
-}
-
-input[type="checkbox"],
-input[type="radio"] {
-	width: auto;
-}
-
-input[type="submit"]:hover {
-	opacity: 1;
-	cursor: pointer;
-	transition: opacity 0.3s ease;
-}
+				applyView(window.location.hash === "#contact" ? "contact" : "home");
+			})();
+		</script>
+	</body>
+</html>

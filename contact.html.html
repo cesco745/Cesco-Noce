@@ -1,4 +1,4 @@
-<!-- website RadioGaga - Home -->
+<!-- website RadioGaga - Home & Contact in One File -->
 <!DOCTYPE html>
 <html lang="nl">
 	<head>
@@ -13,38 +13,64 @@
 		<meta name="keywords" content="RadioGaga, Muziek, Playlist">
 		<meta name="copyright" content="copyright">
 		<title>RadioGAGA</title>
+		<style>
+			.rg-view {
+				display: none;
+			}
+			.rg-view.is-active {
+				display: block;
+			}
+		</style>
 	</head>
 
 	<body id="top">
 		<header>
 			<nav>
 				<ul>
-					<li><a href="contact.html.html">Home</a></li>
+					<li><a href="#home" data-rg-tab="home">Home</a></li>
 					<li><a href="playlist.html">playlist</a></li>
 					<li><a href="formulier.html">Formulier</a></li>
-					<li><a href="contact.html">Contact</a></li>
+					<li><a href="#contact" data-rg-tab="contact">Contact</a></li>
 				</ul>
 			</nav>
 			<div id="logo">
-				<a href="contact.html.html">
+				<a href="#home" data-rg-tab="home">
 					<img width="200" src="Images/logo.png" alt="het logo">
 				</a>
 			</div>
 		</header>
 
 		<main>
-			<div id="disc">
-				<div id="center">
-					<a href="contact.html.html" aria-label="RadioGAGA">
-						<img src="Images/logo.png" alt="het logo" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
-					</a>
+			<section id="home" class="rg-view is-active" aria-label="Home">
+				<div id="disc">
+					<div id="center">
+						<a href="#home" data-rg-tab="home" aria-label="RadioGAGA">
+							<img src="Images/logo.png" alt="het logo" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
+						</a>
+					</div>
 				</div>
-			</div>
 
-			<div id="pager">
-				<a id="vorige" href="contact.html" aria-label="Vorige: Contact" style="position:fixed;top:45%;left:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
-				<a id="volgende" href="playlist.html" aria-label="Volgende: Playlist" style="position:fixed;top:45%;right:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&gt;</a>
-			</div>
+				<div id="pager">
+					<a id="vorige" href="#contact" data-rg-tab="contact" aria-label="Vorige: Contact" style="position:fixed;top:45%;left:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
+					<a id="volgende" href="playlist.html" aria-label="Volgende: Playlist" style="position:fixed;top:45%;right:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&gt;</a>
+				</div>
+			</section>
+
+			<section id="contact" class="rg-view" aria-label="Contact">
+				<div style="max-width:560px;margin:40px auto 110px;padding:24px;background:#ffffff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);font-family:sans-serif;color:#111827;">
+					<h1 style="margin-top:0;">Contact</h1>
+					<p>Heb je een vraag of bericht? Neem contact op via onderstaande gegevens:</p>
+					<p><strong>Naam:</strong> Cesco Noce</p>
+					<p><strong>E-mail:</strong> <a href="mailto:cesconoce07@gmail.com">cesconoce07@gmail.com</a></p>
+					<p><strong>Locatie:</strong> Nederland</p>
+					<p><a href="formulier.html">Ga naar het formulier</a></p>
+				</div>
+
+				<div id="pager-contact">
+					<a id="vorige-contact" href="formulier.html" aria-label="Vorige: Formulier" style="position:fixed;top:45%;left:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
+					<a id="volgende-contact" href="#home" data-rg-tab="home" aria-label="Volgende: Home" style="position:fixed;top:45%;right:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&gt;</a>
+				</div>
+			</section>
 		</main>
 
 		<footer style="position:fixed;bottom:0;left:0;right:0;width:100%;padding:12px 10px;text-align:center;z-index:50;pointer-events:auto;">
@@ -61,5 +87,33 @@
 			</div>
 			<p style="margin:0;">copyright &copy; 2017 <i>Ontworpen door: Cesco</i> — alle rechten voorbehouden.</p>
 		</footer>
+
+		<script>
+			(function () {
+				var homeEl = document.getElementById("home");
+				var contactEl = document.getElementById("contact");
+
+				function setTab(tab) {
+					var showContact = tab === "contact";
+					homeEl.classList.toggle("is-active", !showContact);
+					contactEl.classList.toggle("is-active", showContact);
+				}
+
+				document.addEventListener("click", function (e) {
+					var btn = e.target.closest("[data-rg-tab]");
+					if (!btn) return;
+					e.preventDefault();
+					var tab = btn.getAttribute("data-rg-tab");
+					setTab(tab);
+					window.location.hash = "#" + tab;
+				});
+
+				window.addEventListener("hashchange", function () {
+					setTab(window.location.hash === "#contact" ? "contact" : "home");
+				});
+
+				setTab(window.location.hash === "#contact" ? "contact" : "home");
+			})();
+		</script>
 	</body>
 </html>

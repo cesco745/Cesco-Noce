@@ -27,84 +27,80 @@
 			</nav>
 			<div id="logo">
 				<a href="contact.html.html" data-rg-view="home">
-					<img width="200" src="Images/logo.png" alt="het logo">
+					<img src="Images/logo.png" alt="het logo">
 				</a>
 			</div>
 		</header>
 
 		<main>
+			<div id="pager">
+				<a id="vorige" href="formulier.html" aria-label="Vorige">&lt;</a>
+				<a id="volgende" href="playlist.html" aria-label="Volgende">&gt;</a>
+			</div>
+
 			<section id="home" aria-label="Home">
 				<div id="disc">
 					<div id="center">
 						<a href="contact.html.html" data-rg-view="home" aria-label="RadioGAGA">
-							<img src="Images/logo.png" alt="het logo" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
+							<img src="Images/logo.png" alt="het logo">
 						</a>
 					</div>
 				</div>
-
-				<div id="pager-home">
-					<a id="vorige-home" href="formulier.html" aria-label="Vorige: Formulier" style="position:fixed;top:45%;left:3%;z-index:20;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
-					<a id="volgende-home" href="playlist.html" aria-label="Volgende: Playlist" style="position:fixed;top:45%;right:3%;z-index:20;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&gt;</a>
-				</div>
 			</section>
 
-			<section id="contact" aria-label="Contact" style="max-width:560px;margin:40px auto 110px;padding:24px;background:#ffffff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);font-family:sans-serif;color:#111827;">
+			<section id="contact" aria-label="Contact" style="max-width:560px;margin:40px auto 30px;padding:24px;background:#ffffff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);color:#111827;">
 				<h1 style="margin-top:0;">Contact</h1>
 				<p>Heb je een vraag of bericht? Neem contact op via onderstaande gegevens:</p>
 				<p><strong>Naam:</strong> Cesco Noce</p>
 				<p><strong>E-mail:</strong> <a href="mailto:cesconoce07@gmail.com">cesconoce07@gmail.com</a></p>
 				<p><strong>Locatie:</strong> Nederland</p>
 				<p><a href="formulier.html">Ga naar het formulier</a></p>
-
-				<div id="pager-contact">
-					<a id="vorige-contact" href="formulier.html" aria-label="Vorige: Formulier" style="position:fixed;top:45%;left:3%;z-index:20;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
-					<a id="volgende-contact" href="contact.html.html" data-rg-view="home" aria-label="Volgende: Home" style="position:fixed;top:45%;right:3%;z-index:20;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&gt;</a>
-				</div>
 			</section>
 		</main>
 
-		<footer style="position:fixed;bottom:0;left:0;right:0;width:100%;padding:12px 10px;text-align:center;z-index:50;pointer-events:auto;">
-			<div class="social-links" style="position:relative;z-index:51;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:16px;width:100%;margin-bottom:6px;">
-				<a href="https://x.com" aria-label="Twitter" style="position:relative;z-index:52;display:inline-flex;align-items:center;justify-content:center;width:auto;cursor:pointer;">
-					<img src="Images/twitter.png" alt="twitter" style="width:32px;height:32px;object-fit:contain;display:block;pointer-events:none;">
+		<footer>
+			<div class="social-links" style="position:relative;z-index:5;">
+				<a href="https://x.com" aria-label="Twitter">
+					<img src="Images/twitter.png" alt="twitter">
 				</a>
-				<a href="https://www.youtube.com" aria-label="YouTube" style="position:relative;z-index:52;display:inline-flex;align-items:center;justify-content:center;width:auto;cursor:pointer;">
-					<img src="Images/youtube.png" alt="youtube" style="width:32px;height:32px;object-fit:contain;display:block;pointer-events:none;">
+				<a href="https://www.youtube.com" aria-label="YouTube">
+					<img src="Images/youtube.png" alt="youtube">
 				</a>
-				<a href="https://www.facebook.com" aria-label="Facebook" style="position:relative;z-index:52;display:inline-flex;align-items:center;justify-content:center;width:auto;cursor:pointer;">
-					<img src="Images/facebook.png" alt="facebook" style="width:32px;height:32px;object-fit:contain;display:block;pointer-events:none;">
+				<a href="https://www.facebook.com" aria-label="Facebook">
+					<img src="Images/facebook.png" alt="facebook">
 				</a>
 			</div>
-			<p style="margin:0;">copyright &copy; 2017 <i>Ontworpen door: Cesco</i> — alle rechten voorbehouden.</p>
+			<p>copyright &copy; 2017 <i>Ontworpen door: Cesco</i> — alle rechten voorbehouden.</p>
 		</footer>
 
 		<script>
 			(function () {
-				var discEl = document.getElementById("disc");
-				var pagerHomeEl = document.getElementById("pager-home");
-				var contactEl = document.getElementById("contact");
+				var homeSection = document.getElementById("home");
+				var contactSection = document.getElementById("contact");
+				var vorigeBtn = document.getElementById("vorige");
+				var volgendeBtn = document.getElementById("volgende");
 
 				function applyView(view) {
 					var isContact = view === "contact";
-					if (discEl) {
-						if (isContact) {
-							discEl.style.setProperty("display", "none", "important");
-						} else {
-							discEl.style.removeProperty("display");
-						}
+
+					if (homeSection) {
+						homeSection.style.setProperty("display", isContact ? "none" : "block", "important");
 					}
-					if (pagerHomeEl) {
-						if (isContact) {
-							pagerHomeEl.style.setProperty("display", "none", "important");
-						} else {
-							pagerHomeEl.style.removeProperty("display");
-						}
+					if (contactSection) {
+						contactSection.style.setProperty("display", isContact ? "block" : "none", "important");
 					}
-					if (contactEl) {
+
+					if (vorigeBtn && volgendeBtn) {
+						vorigeBtn.style.setProperty("display", "inline-block", "important");
+						volgendeBtn.style.setProperty("display", "inline-block", "important");
 						if (isContact) {
-							contactEl.style.removeProperty("display");
+							vorigeBtn.setAttribute("href", "formulier.html");
+							volgendeBtn.setAttribute("href", "contact.html.html");
+							volgendeBtn.setAttribute("data-rg-view", "home");
 						} else {
-							contactEl.style.setProperty("display", "none", "important");
+							vorigeBtn.setAttribute("href", "formulier.html");
+							volgendeBtn.setAttribute("href", "playlist.html");
+							volgendeBtn.removeAttribute("data-rg-view");
 						}
 					}
 				}

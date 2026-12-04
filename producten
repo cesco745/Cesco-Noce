@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+</head>
+<body>
+
+<h1>This is a Heading</h1>
+<p>This is a paragraph.</p>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="over mij">over mij</a></li>
+            <li><a href="producten">producten</a></li>			
+            <li><a href="contact">Contact</a></li>
+        </ul>
+    </nav>

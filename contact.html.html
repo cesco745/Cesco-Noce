@@ -27,7 +27,13 @@
 		</nav>
 		<div id="logo">
 			<a href="index.html">
-				<img src="Images/logo.png" width="200" alt="RadioGAGA logo">
+				<img
+					src="Images/logo.png"
+					width="200"
+					alt="RadioGAGA logo"
+					onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/logo.png';}else{this.style.display='none';document.getElementById('logo-fallback').style.display='inline-block';}"
+				>
+				<span id="logo-fallback" style="display:none;font-weight:700;font-size:1.5rem;">RadioGAGA</span>
 			</a>
 		</div>
 	</header>
@@ -49,9 +55,18 @@
 
 	<footer>
 		<div class="social-links">
-			<a href="#top" aria-label="Twitter"><img src="Images/twitter.png" alt="Twitter"></a>
-			<a href="#top" aria-label="YouTube"><img src="Images/youtube.png" alt="YouTube"></a>
-			<a href="#top" aria-label="Facebook"><img src="Images/facebook.png" alt="Facebook"></a>
+			<a href="#top" aria-label="Twitter">
+				<img src="Images/twitter.png" alt="Twitter" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+				<span style="display:none;">TW</span>
+			</a>
+			<a href="#top" aria-label="YouTube">
+				<img src="Images/youtube.png" alt="YouTube" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+				<span style="display:none;">YT</span>
+			</a>
+			<a href="#top" aria-label="Facebook">
+				<img src="Images/facebook.png" alt="Facebook" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+				<span style="display:none;">FB</span>
+			</a>
 		</div>
 		<p>Copyright &copy; 2017 <i>Ontworpen door: Omar</i> — Alle rechten voorbehouden.</p>
 	</footer>

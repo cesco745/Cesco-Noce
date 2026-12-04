@@ -1,4 +1,4 @@
-<!-- website RadioGaga - Home & Contact in One File -->
+<!-- website RadioGaga - Home & Contact -->
 <!DOCTYPE html>
 <html lang="nl">
 	<head>
@@ -13,25 +13,20 @@
 		<meta name="keywords" content="RadioGaga, Muziek, Playlist">
 		<meta name="copyright" content="copyright">
 		<title>RadioGAGA</title>
-		<style>
-			.rg-hidden {
-				display: none !important;
-			}
-		</style>
 	</head>
 
 	<body id="top">
 		<header>
 			<nav>
 				<ul>
-					<li><a href="#top" data-rg-view="home">Home</a></li>
+					<li><a href="contact.html.html" data-rg-view="home">Home</a></li>
 					<li><a href="playlist.html">playlist</a></li>
 					<li><a href="formulier.html">Formulier</a></li>
 					<li><a href="#contact" data-rg-view="contact">Contact</a></li>
 				</ul>
 			</nav>
 			<div id="logo">
-				<a href="#top" data-rg-view="home">
+				<a href="contact.html.html" data-rg-view="home">
 					<img width="200" src="Images/logo.png" alt="het logo">
 				</a>
 			</div>
@@ -41,15 +36,15 @@
 			<section id="home" aria-label="Home">
 				<div id="disc">
 					<div id="center">
-						<a href="#top" data-rg-view="home" aria-label="RadioGAGA">
+						<a href="contact.html.html" data-rg-view="home" aria-label="RadioGAGA">
 							<img src="Images/logo.png" alt="het logo" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
 						</a>
 					</div>
 				</div>
 
-				<div id="pager">
-					<a id="vorige" href="#contact" data-rg-view="contact" aria-label="Vorige: Contact" style="position:fixed;top:45%;left:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
-					<a id="volgende" href="playlist.html" aria-label="Volgende: Playlist" style="position:fixed;top:45%;right:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&gt;</a>
+				<div id="pager-home">
+					<a id="vorige-home" href="formulier.html" aria-label="Vorige: Formulier" style="position:fixed;top:45%;left:3%;z-index:20;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
+					<a id="volgende-home" href="playlist.html" aria-label="Volgende: Playlist" style="position:fixed;top:45%;right:3%;z-index:20;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&gt;</a>
 				</div>
 			</section>
 
@@ -60,6 +55,11 @@
 				<p><strong>E-mail:</strong> <a href="mailto:cesconoce07@gmail.com">cesconoce07@gmail.com</a></p>
 				<p><strong>Locatie:</strong> Nederland</p>
 				<p><a href="formulier.html">Ga naar het formulier</a></p>
+
+				<div id="pager-contact">
+					<a id="vorige-contact" href="formulier.html" aria-label="Vorige: Formulier" style="position:fixed;top:45%;left:3%;z-index:20;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
+					<a id="volgende-contact" href="contact.html.html" data-rg-view="home" aria-label="Volgende: Home" style="position:fixed;top:45%;right:3%;z-index:20;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&gt;</a>
+				</div>
 			</section>
 		</main>
 
@@ -80,13 +80,33 @@
 
 		<script>
 			(function () {
-				var homeSection = document.getElementById("home");
-				var contactSection = document.getElementById("contact");
+				var discEl = document.getElementById("disc");
+				var pagerHomeEl = document.getElementById("pager-home");
+				var contactEl = document.getElementById("contact");
 
-				function showView(view) {
+				function applyView(view) {
 					var isContact = view === "contact";
-					homeSection.classList.toggle("rg-hidden", isContact);
-					contactSection.classList.toggle("rg-hidden", !isContact);
+					if (discEl) {
+						if (isContact) {
+							discEl.style.setProperty("display", "none", "important");
+						} else {
+							discEl.style.removeProperty("display");
+						}
+					}
+					if (pagerHomeEl) {
+						if (isContact) {
+							pagerHomeEl.style.setProperty("display", "none", "important");
+						} else {
+							pagerHomeEl.style.removeProperty("display");
+						}
+					}
+					if (contactEl) {
+						if (isContact) {
+							contactEl.style.removeProperty("display");
+						} else {
+							contactEl.style.setProperty("display", "none", "important");
+						}
+					}
 				}
 
 				document.addEventListener("click", function (event) {
@@ -94,16 +114,16 @@
 					if (!trigger) return;
 					event.preventDefault();
 					var targetView = trigger.getAttribute("data-rg-view");
-					showView(targetView);
-					window.location.hash = targetView === "contact" ? "#contact" : "#top";
+					applyView(targetView);
+					history.replaceState(null, "", targetView === "contact" ? "#contact" : "contact.html.html");
 					window.scrollTo(0, 0);
 				});
 
 				window.addEventListener("hashchange", function () {
-					showView(window.location.hash === "#contact" ? "contact" : "home");
+					applyView(window.location.hash === "#contact" ? "contact" : "home");
 				});
 
-				showView(window.location.hash === "#contact" ? "contact" : "home");
+				applyView(window.location.hash === "#contact" ? "contact" : "home");
 			})();
 		</script>
 	</body>

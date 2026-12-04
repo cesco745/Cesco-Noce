@@ -1,4 +1,4 @@
-<!-- website RadioGaga - Single File Home & Contact Views -->
+<!-- website RadioGaga - Home -->
 <!DOCTYPE html>
 <html lang="nl">
 	<head>
@@ -8,245 +8,43 @@
 		<link rel="stylesheet" href="responsive.css">
 		<meta name="robots" content="all">
 		<meta name="language" content="Dutch">
-		<meta name="author" content="Cesco Noce">
-		<meta name="description" content="RadioGaga marketing en contact">
-		<meta name="keywords" content="RadioGaga, Muziek, Playlist, Contact">
+		<meta name="author" content="Omar Abo Mohammad">
+		<meta name="description" content="RadioGaga marketing">
+		<meta name="keywords" content="RadioGaga, Muziek, Playlist">
 		<meta name="copyright" content="copyright">
 		<title>RadioGAGA</title>
-		<style>
-			.rg-header {
-				position: relative;
-				z-index: 30;
-				background: rgba(255, 255, 255, 0.88);
-				backdrop-filter: blur(10px);
-				border-bottom: 1px solid rgba(17, 24, 39, 0.08);
-				box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
-			}
-			.rg-header nav,
-			.rg-header nav ul,
-			.rg-header nav li {
-				width: auto !important;
-				max-width: none !important;
-				height: auto !important;
-				float: none !important;
-				background: none !important;
-			}
-			.rg-nav-list {
-				list-style: none;
-				margin: 0 auto !important;
-				padding: 14px 24px !important;
-				display: flex !important;
-				flex-wrap: nowrap !important;
-				justify-content: center !important;
-				align-items: center !important;
-				gap: 12px !important;
-			}
-			.rg-nav-link {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				padding: 9px 20px;
-				border-radius: 999px;
-				font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-				font-size: 0.95rem;
-				font-weight: 600;
-				letter-spacing: 0.01em;
-				text-decoration: none;
-				white-space: nowrap;
-				color: #1f2937;
-				background: rgba(255, 255, 255, 0.92);
-				border: 1px solid rgba(17, 24, 39, 0.12);
-				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-				transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-			}
-			.rg-nav-link:hover,
-			.rg-nav-link:focus-visible {
-				transform: translateY(-2px);
-				background: #111827;
-				color: #ffffff;
-				border-color: #111827;
-				box-shadow: 0 8px 18px rgba(17, 24, 39, 0.18);
-				outline: none;
-			}
-			.rg-nav-link--home {
-				background: linear-gradient(135deg, #ff5f6d, #ffc371);
-				color: #111827;
-				border-color: transparent;
-				box-shadow: 0 4px 14px rgba(255, 95, 109, 0.28);
-			}
-			.rg-nav-link--home:hover,
-			.rg-nav-link--home:focus-visible {
-				background: linear-gradient(135deg, #ff4757, #ffb142);
-				color: #111827;
-				border-color: transparent;
-				box-shadow: 0 8px 20px rgba(255, 95, 109, 0.38);
-			}
-			.rg-nav-link--formulier {
-				background: #111827;
-				color: #ffffff;
-				border-color: #111827;
-				box-shadow: 0 4px 14px rgba(17, 24, 39, 0.16);
-			}
-			.rg-nav-link--formulier:hover,
-			.rg-nav-link--formulier:focus-visible {
-				background: #2563eb;
-				border-color: #2563eb;
-				color: #ffffff;
-				box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
-			}
-			.rg-view {
-				display: none;
-			}
-			.rg-view.is-active {
-				display: block;
-			}
-			.rg-contact-wrap {
-				max-width: 640px;
-				margin: 40px auto 110px;
-				padding: 0 20px;
-			}
-			.rg-contact-card {
-				background: rgba(255, 255, 255, 0.94);
-				border: 1px solid rgba(17, 24, 39, 0.1);
-				border-radius: 20px;
-				padding: 32px;
-				box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
-				font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-				color: #111827;
-			}
-			.rg-contact-card h1 {
-				margin: 0 0 10px;
-				font-size: 1.9rem;
-			}
-			.rg-contact-card p {
-				margin: 0 0 20px;
-				color: #4b5563;
-				line-height: 1.6;
-			}
-			.rg-contact-list {
-				list-style: none;
-				padding: 0;
-				margin: 0 0 24px;
-				display: grid;
-				gap: 12px;
-			}
-			.rg-contact-list li {
-				padding: 12px 16px;
-				border-radius: 12px;
-				background: #f9fafb;
-				border: 1px solid rgba(17, 24, 39, 0.08);
-			}
-			.rg-contact-list a {
-				color: #2563eb;
-				font-weight: 600;
-				text-decoration: none;
-			}
-			.rg-contact-list a:hover {
-				text-decoration: underline;
-			}
-			.rg-pager-btn {
-				position: fixed;
-				top: 46%;
-				z-index: 25;
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				width: 52px;
-				height: 52px;
-				border-radius: 50%;
-				background: rgba(255, 255, 255, 0.94);
-				color: #111827;
-				border: 1px solid rgba(17, 24, 39, 0.12);
-				font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-				font-size: 1.65rem;
-				font-weight: 700;
-				line-height: 1;
-				text-decoration: none;
-				box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-				transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-			}
-			.rg-pager-btn--prev {
-				left: 3%;
-			}
-			.rg-pager-btn--next {
-				right: 3%;
-			}
-			.rg-pager-btn:hover,
-			.rg-pager-btn:focus-visible {
-				transform: translateY(-2px) scale(1.06);
-				background: #111827;
-				color: #ffffff;
-				box-shadow: 0 12px 28px rgba(17, 24, 39, 0.28);
-				outline: none;
-			}
-			@media (max-width: 600px) {
-				.rg-nav-list {
-					flex-wrap: wrap !important;
-					padding: 10px 12px !important;
-					gap: 8px !important;
-				}
-				.rg-nav-link {
-					padding: 7px 14px;
-					font-size: 0.85rem;
-				}
-			}
-		</style>
 	</head>
 
 	<body id="top">
-		<header class="rg-header">
-			<nav aria-label="Hoofdmenu">
-				<ul class="rg-nav-list">
-					<li><a class="rg-nav-link rg-nav-link--home" href="#home" data-view="home">Home</a></li>
-					<li><a class="rg-nav-link" href="playlist.html">Playlist</a></li>
-					<li><a class="rg-nav-link rg-nav-link--formulier" href="formulier.html">Formulier</a></li>
-					<li><a class="rg-nav-link" href="#contact" data-view="contact">Contact</a></li>
+		<header>
+			<nav>
+				<ul>
+					<li><a href="contact.html.html">Home</a></li>
+					<li><a href="playlist.html">playlist</a></li>
+					<li><a href="formulier.html">Formulier</a></li>
+					<li><a href="contact.html">Contact</a></li>
 				</ul>
 			</nav>
 			<div id="logo">
-				<a href="#home" data-view="home">
+				<a href="contact.html.html">
 					<img width="200" src="Images/logo.png" alt="het logo">
 				</a>
 			</div>
 		</header>
 
 		<main>
-			<!-- Pagina 1: Home (draaiende plaat) -->
-			<section id="view-home" class="rg-view is-active" aria-label="Home">
-				<div id="disc">
-					<div id="center">
-						<a href="#home" data-view="home" aria-label="RadioGAGA">
-							<img src="Images/logo.png" alt="het logo" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
-						</a>
-					</div>
+			<div id="disc">
+				<div id="center">
+					<a href="contact.html.html" aria-label="RadioGAGA">
+						<img src="Images/logo.png" alt="het logo" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
+					</a>
 				</div>
+			</div>
 
-				<div id="pager-home">
-					<a id="vorige-home" class="rg-pager-btn rg-pager-btn--prev" href="#contact" data-view="contact" aria-label="Vorige: Contact">&lt;</a>
-					<a id="volgende-home" class="rg-pager-btn rg-pager-btn--next" href="playlist.html" aria-label="Volgende: Playlist">&gt;</a>
-				</div>
-			</section>
-
-			<!-- Pagina 2: Contact -->
-			<section id="view-contact" class="rg-view" aria-label="Contact">
-				<div class="rg-contact-wrap">
-					<div class="rg-contact-card">
-						<h1>Contact</h1>
-						<p>Heb je een vraag, suggestie voor de playlist of wil je contact opnemen? Je kunt mij bereiken via onderstaande gegevens of het formulier invullen.</p>
-						<ul class="rg-contact-list">
-							<li><strong>Naam:</strong> Cesco Noce</li>
-							<li><strong>E-mail:</strong> <a href="mailto:cesconoce07@gmail.com">cesconoce07@gmail.com</a></li>
-							<li><strong>Locatie:</strong> Nederland</li>
-							<li><strong>Bericht sturen:</strong> <a href="formulier.html">Ga naar het formulier</a></li>
-						</ul>
-					</div>
-				</div>
-
-				<div id="pager-contact">
-					<a id="vorige-contact" class="rg-pager-btn rg-pager-btn--prev" href="formulier.html" aria-label="Vorige: Formulier">&lt;</a>
-					<a id="volgende-contact" class="rg-pager-btn rg-pager-btn--next" href="#home" data-view="home" aria-label="Volgende: Home">&gt;</a>
-				</div>
-			</section>
+			<div id="pager">
+				<a id="vorige" href="contact.html" aria-label="Vorige: Contact" style="position:fixed;top:45%;left:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
+				<a id="volgende" href="playlist.html" aria-label="Volgende: Playlist" style="position:fixed;top:45%;right:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&gt;</a>
+			</div>
 		</main>
 
 		<footer style="position:fixed;bottom:0;left:0;right:0;width:100%;padding:12px 10px;text-align:center;z-index:50;pointer-events:auto;">
@@ -263,36 +61,5 @@
 			</div>
 			<p style="margin:0;">copyright &copy; 2017 <i>Ontworpen door: Cesco</i> — alle rechten voorbehouden.</p>
 		</footer>
-
-		<script>
-			(function () {
-				var homeView = document.getElementById("view-home");
-				var contactView = document.getElementById("view-contact");
-
-				function showView(viewName) {
-					var isContact = viewName === "contact";
-					homeView.classList.toggle("is-active", !isContact);
-					contactView.classList.toggle("is-active", isContact);
-					document.title = isContact ? "RadioGAGA — Contact" : "RadioGAGA";
-				}
-
-				document.addEventListener("click", function (event) {
-					var trigger = event.target.closest("[data-view]");
-					if (!trigger) return;
-					event.preventDefault();
-					var targetView = trigger.getAttribute("data-view");
-					showView(targetView);
-					if (window.location.hash !== "#" + targetView) {
-						window.location.hash = targetView;
-					}
-				});
-
-				window.addEventListener("hashchange", function () {
-					showView(window.location.hash === "#contact" ? "contact" : "home");
-				});
-
-				showView(window.location.hash === "#contact" ? "contact" : "home");
-			})();
-		</script>
 	</body>
 </html>

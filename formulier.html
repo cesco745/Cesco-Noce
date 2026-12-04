@@ -33,7 +33,12 @@
 		</header>
 
 		<main>
-			<form name="formulier" action="mailto:postmaster@radiogaga.com" method="post">
+			<div id="pager">
+				<a id="vorige" href="playlist.html" aria-label="Vorige: Playlist" style="position:fixed;top:45%;left:3%;z-index:20;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
+				<a id="volgende" href="contact.html.html#contact" aria-label="Volgende: Contact" style="position:fixed;top:45%;right:3%;z-index:20;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&gt;</a>
+			</div>
+
+			<form name="formulier" action="mailto:postmaster@radiogaga.com" method="post" style="padding-bottom:110px;">
 				<fieldset>
 					<legend>Bestel gratis kaarten</legend>
 					<input required type="text" id="naam" name="naam" placeholder="Naam"><br>
@@ -67,11 +72,6 @@
 					Concertagenda <input type="checkbox" name="agenda" id="agenda" value="agenda"><br>
 					<label for="ranking">Album Ranking</label>
 					<input type="range" name="ranking" id="ranking" min="1" max="5"><br>
-
-					<div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;padding:0 10%;">
-						<a href="playlist.html" style="display:inline-block;padding:10px 22px;background:#ffffff;color:#111827;font-weight:bold;font-size:1.2rem;text-decoration:none;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,0.35);">&lt; Vorige</a>
-						<a href="contact.html.html#contact" style="display:inline-block;padding:10px 22px;background:#ffffff;color:#111827;font-weight:bold;font-size:1.2rem;text-decoration:none;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,0.35);">Volgende &gt;</a>
-					</div>
 				</fieldset>
 				<input type="submit" id="verzend" name="verzend" value="verzend">
 			</form>

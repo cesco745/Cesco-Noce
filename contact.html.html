@@ -1,50 +1,59 @@
 <!-- website RadioGaga -->
 <!DOCTYPE html>
 <html lang="nl">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="stylesheet" href="styles.css" />
-		<link rel="stylesheet" href="responsive.css" />
-		<meta name="robots" content="all" />
-		<meta name="language" content="Dutch" />
-		<meta name="author" content="Omar Abo Mohammad" />
-		<meta name="description" content="RadioGaga marketing" />
-		<meta name="keywords" content="RadioGaga, Muziek, Playlist" />
-		<meta name="copyright" content="copyright" />
-		<title>RadioGAGA</title>
-	</head>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="all">
+	<meta name="language" content="Dutch">
+	<meta name="author" content="Omar Abo Mohammad">
+	<meta name="description" content="RadioGaga marketing">
+	<meta name="keywords" content="RadioGaga, Muziek, Playlist">
+	<meta name="copyright" content="copyright">
+	<title>RadioGAGA</title>
+	<link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="responsive.css">
+</head>
 
-	<body>
-		<nav>
+<body id="top">
+	<header>
+		<nav aria-label="Hoofdmenu">
 			<ul>
 				<li><a href="index.html">Home</a></li>
-				<li><a href="playlist.html">playlist</a></li>
+				<li><a href="playlist.html">Playlist</a></li>
 				<li><a href="formulier.html">Formulier</a></li>
 				<li><a href="contact.html">Contact</a></li>
 			</ul>
 		</nav>
 		<div id="logo">
-			<img width="200" src="Images/logo.png" alt="het logo" />
+			<a href="index.html">
+				<img src="Images/logo.png" width="200" alt="RadioGAGA logo">
+			</a>
 		</div>
-		<main>
-			<div id="disc">
-				<div id="center"></div>
+	</header>
+
+	<main>
+		<div id="disc">
+			<div id="center"></div>
+		</div>
+
+		<div id="pager">
+			<div id="vorige">
+				<a href="#top" aria-label="Vorige">&lt;</a>
 			</div>
-			<div id="pager">
-				<div id="vorige">
-					<a href="#top"> &lt; </a>
-				</div>
-				<div id="volgende">
-					<a href="playlist.html"> &gt; </a>
-				</div>
+			<div id="volgende">
+				<a href="playlist.html" aria-label="Volgende: Playlist">&gt;</a>
 			</div>
-		</main>
-		<footer>
-			<a href="#top"><img src="Images/twitter.png" alt="Twitter" /></a>
-			<a href="#top"><img src="Images/youtube.png" alt="YouTube" /></a>
-			<a href="#top"><img src="Images/facebook.png" alt="Facebook" /></a>
-			<p>copyright &copy; 2017 <i>Ontworpen door: Omar</i> alle rechten voorbehouden.</p>
-		</footer>
-	</body>
+		</div>
+	</main>
+
+	<footer>
+		<div class="social-links">
+			<a href="#top" aria-label="Twitter"><img src="Images/twitter.png" alt="Twitter"></a>
+			<a href="#top" aria-label="YouTube"><img src="Images/youtube.png" alt="YouTube"></a>
+			<a href="#top" aria-label="Facebook"><img src="Images/facebook.png" alt="Facebook"></a>
+		</div>
+		<p>Copyright &copy; 2017 <i>Ontworpen door: Omar</i> — Alle rechten voorbehouden.</p>
+	</footer>
+</body>
 </html>

@@ -1,93 +1,74 @@
 <!-- website RadioGaga -->
 <!DOCTYPE html>
 <html lang="nl">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="styles.css">
-	<link rel="stylesheet" href="responsive.css">
-	<meta name="robots" content="all">
-	<meta name="language" content="Dutch">
-	<meta name="author" content="Omar Abo Mohammad">
-	<meta name="description" content="RadioGaga marketing">
-	<meta name="keywords" content="RadioGaga, Muziek, Playlist">
-	<meta name="copyright" content="copyright">
-	<title>RadioGAGA - Formulier</title>
-</head>
+	<head>
+		<meta charset="UTF-8"/>
+		<link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="responsive.css">
+		<meta name="robots" content="all">
+		<meta name="language" content="Dutch">
+		<meta name="author" content="Omar Abo Mohammad">
+		<meta name="descripion" content="RadioGaga marketing"/>
+		<meta name="keywords" content="RadioGaga, Muziek, Playlist">
+		<meta name="copyright" content="copyright">
+		<title>RadioGAGA</title>
+	</head>
 
-<body id="top">
-	<header>
-		<nav aria-label="Hoofdmenu">
+	<body>
+		<nav>
 			<ul>
 				<li><a href="contact.html.html">Home</a></li>
-				<li><a href="playlist.html">Playlist</a></li>
-				<li><a href="formulier.html">Formulier</a></li>
+				<li><a href="playlist.html">playlist</a></li>
+				<li><a href="formulier.html">Formulier</a></li>			
 				<li><a href="contact.html">Contact</a></li>
 			</ul>
 		</nav>
 		<div id="logo">
-			<a href="contact.html.html">
-				<img src="Images/logo.png" width="200" alt="RadioGAGA logo">
-			</a>
-		</div>
-	</header>
-
-	<main>
-		<form name="formulier" action="mailto:postmaster@radiogaga.com" method="post">
-			<fieldset>
-				<legend>Bestel gratis kaarten</legend>
-				<input required type="text" id="naam" name="naam" placeholder="Naam"><br>
-				<input required type="email" id="email" name="email" placeholder="E-mail"><br>
-				<input required type="text" id="mobiel" name="mobiel" placeholder="Mobiel"><br>
-				<input required type="text" placeholder="Woonplaats" name="woonplaats" id="woonplaats" list="steden">
-				<datalist id="steden">
-					<option value="Amsterdam">
-					<option value="Utrecht">
-					<option value="Antwerpen">
-					<option value="Apeldoorn">
-					<option value="Rotterdam">
-				</datalist>
-				<br>
-				<select required name="concerter" id="concerter">
-					<option value="">Kies een concert</option>
-					<option value="Manu Chau">Manu Chau</option>
-					<option value="Evanescence">Evanescence</option>
-					<option value="Sade">Sade</option>
-				</select>
-				<br>
-				<label for="datum">Geboortedatum:</label><br>
-				<input required type="date" name="datum" id="datum"><br>
-				<label>Geslacht:</label>
-				Man <input type="radio" name="geslacht" value="M">
-				Vrouw <input type="radio" name="geslacht" value="V">
-				<br>
-				<textarea name="commentaar" placeholder="Schrijf een commentaar..."></textarea><br>
-				<label>Gratis abonnementen:</label><br>
-				Nieuwsbrief <input type="checkbox" name="nieuwsbrief" id="nieuwsbrief" value="nieuwsbrief"><br>
-				Concertagenda <input type="checkbox" name="agenda" id="agenda" value="agenda"><br>
-				<label for="ranking">Album Ranking</label>
-				<input type="range" name="ranking" id="ranking" min="1" max="5">
-			</fieldset>
-			<input type="submit" id="verzend" name="verzend" value="Verzend">
-		</form>
-
-		<div id="pager">
-			<div id="vorige">
-				<a href="contact.html.html" aria-label="Vorige: Home">&lt;</a>
-			</div>
-			<div id="volgende">
-				<a href="contact.html" aria-label="Volgende: Contact">&gt;</a>
-			</div>
-		</div>
-	</main>
-
-	<footer>
-		<div class="social-links">
-			<a href="#top" aria-label="Twitter"><img src="Images/twitter.png" alt="Twitter"></a>
-			<a href="#top" aria-label="YouTube"><img src="Images/youtube.png" alt="YouTube"></a>
-			<a href="#top" aria-label="Facebook"><img src="Images/facebook.png" alt="Facebook"></a>
-		</div>
-		<p>Copyright &copy; 2017 <i>Ontworpen door: Omar</i> — Alle rechten voorbehouden.</p>
-	</footer>
+        </div>
+    <main>
+        <form name="formulier" action="mailto:postmaster@radiogaga.com" method="post">
+            <fieldset>
+                <legend>Bestel gratis kaarten</legend>
+                <input required type="text" id="naam" name="naam" placeholder="Naam"><br>
+                <input required type="email" id="email" name="email" placeholder="E-mail"><br>
+                <input required type="text" id="mobiel" name="mobiel" placeholder="Mobiel"><br>
+                <input required type="text" placeholder="Woonplaats" name="woonplaats" id="woonplaats" list="steden">
+                <datalist id="steden">
+                    <option value="Amsterdam">
+                    <option value="Utrecht">
+                    <option value="Antwerpen">
+                    <option value="Apeldoorn">
+                    <option value="Rotterdam">
+                </datalist>
+                <br>
+                <select required name="concerter" id="concerter">
+                    <option value="0">Kies een concert</option>
+                    <option value="Mannu Chau">Manu Chau</option>
+                    <option value="Evanescene">Evanescene</option>
+                    <option value="Sade">Sade</option>
+                </select>
+                <br>
+                <label for="datum">Geboortedatum:</label> <br>
+                <input required type="date" name="datum" id="datum"><br>
+                <label for="geslacht">Geslacht:</label>
+                Man <input type="radio" name="geslacht" value="M">
+                Vrouw <input type="radio" name="geslacht" value="V">
+                <br>
+                <textarea placeholder="Schrijf een commentaar..."></textarea><br>
+                <label for="abonnementen">Gratis abonnementen:</label><br>Nieuwsbrief
+                <input type="checkbox" name="nieuwsbrief" id="nieuwsbrief" value="nieuwsbrief"><br>Concertagenda
+                <input type="checkbox" name="agenda" id="agenda" value="agenda"><br>
+                <label for="ranking">Album Ranking</label>
+                <input type="range" name="ranking" id="ranking" min="1" max="5">
+            </fieldset>
+            <input type="submit" id="verzend" name="verzend" value="verzend">
+        </form>
+    </main>
+    <footer>
+        <a href="#top"><img src="Images/twitter.png" alt="Twitter"></a>
+        <a href="#top"><img src="Images/youtube.png" alt="YouTube"></a>
+        <a href="#top"><img src="Images/facebook.png" alt="Facebook"></a>
+        <p>copyright &copy; 2017 <i>Ontworpen door: Omar</i>alle rechten voorbehouden.</p>
+    </footer>
 </body>
 </html>

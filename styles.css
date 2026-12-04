@@ -1,107 +1,77 @@
-/*Stijlen voor overmij.html  */
-html
-{
-height: 100%;
-width: 100%;
-background-color: lightgray;
-overflow: auto;
+/* Stijlen voor overmij.html */
+html {
+	height: 100%;
+	width: 100%;
+	background-color: lightgray;
+	overflow: auto;
 }
 
-body
+body {
+	margin: 0;
+}
 
-
-h3
-{
+h3 {
 	margin: 0;
 	box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
 }
 
-nav
-{
+nav {
 	width: 100%;
 }
 
-nav ul
-{
+nav ul {
 	text-align: center;
-	margin: 0 0 0 0;
+	margin: 0;
 	padding-left: 0;
 }
 
-nav ul li
-{
+nav ul li {
 	list-style-type: none;
-}
-
-nav ul li
-{
 	width: 25%;
-	background: linear-gradient(#9FB3B5,#E3E9EA,#7C9799);
+	background: linear-gradient(#9FB3B5, #E3E9EA, #7C9799);
 	float: left;
 }
 
-a
-{
+a {
 	text-decoration: none;
 }
 
-nav ul li a
-{
+nav ul li a {
 	font-size: 1.7rem;
 	opacity: 0.5;
-	filter: alpha(opacity=50);
 }
 
 nav ul li a:hover,
-nav ul li:focus
-{
+nav ul li:focus {
 	color: firebrick;
 }
 
-main
-{
+main {
 	width: 100%;
 	margin: 0;
 	padding-bottom: 3%;
 }
 
-#disc
-{
+#disc {
 	border-radius: 50%;
 	display: inline-block;
 	opacity: 0.8;
 	width: 400px;
 	height: 400px;
 	margin-top: 10%;
-	background-image: -moz-radial-gradient(45px 45px 45deg, circle cover, grey 0%, black 100%, black 95%);
-	background-image: -webkit-radial-gradient(45px 45px, circle cover, grey , black);
-	background-image: radial-gradient(45px 45px 45deg, circle cover, grey 0%, black 100%, black 95%);
-	-webkit-animation-name: revolutie;
-	-webkit-animation-duration: 3s;
-	-webkit-animation-iteration-count: infinite;
-	-webkit-animation-timing-function: linear;
+	background-image: radial-gradient(circle at 45px 45px, grey 0%, black 100%);
 	animation-name: revolutie;
 	animation-duration: 3s;
 	animation-iteration-count: infinite;
 	animation-timing-function: linear;
 }
 
-/* Safari, Opera */
-@-webkit-keyframes revolutie
-{
-	from {-webkit-transform: rotate(0deg);}
-	to {-webkit-transform: rotate(360deg);}
+@keyframes revolutie {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
 }
 
-/* standard */
-@keyframes revolutie
-{
-	from {transform: rotate(0deg);}
-	to {transform: rotate(360deg);}
-}
-
-#center
-{
+#center {
 	width: 105px;
 	height: 105px;
 	background: orange;
@@ -113,7 +83,7 @@ main
 	border-radius: 50%;
 }
 
-#pager a{
+#pager a {
 	font-size: 3rem;
 	font-weight: bolder;
 	text-decoration: none;
@@ -123,16 +93,13 @@ main
 	padding-right: 10px;
 }
 
-#pager a:hover
-{
+#pager a:hover {
 	opacity: 0.7;
-	filter: aplha(opacity=40);
 	font-size: 3.2rem;
 	background-image: linear-gradient(to bottom, hsl(0, 80%, 50%), #bada55);
 }
 
-#vorige
-{
+#vorige {
 	z-index: 1;
 	margin-left: 10px;
 	position: fixed;
@@ -140,8 +107,7 @@ main
 	left: 4%;
 }
 
-#volgende
-{
+#volgende {
 	z-index: 1;
 	margin-right: 10px;
 	position: fixed;
@@ -149,102 +115,86 @@ main
 	right: 4%;
 }
 
-footer
-{
+footer {
 	position: fixed;
 	bottom: 0;
 	right: 0;
 	left: 0;
 	margin: 0;
-	float: left;
 	text-align: center;
 	width: 100%;
 	padding-top: 20px;
 	padding-bottom: 10px;
-	background: linear-gradient(to red, red, orange, yellow, green, blue, indigo, violet);
+	background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
 }
 
-footer img
-{
+footer img {
 	margin: 0;
 	width: 4%;
 }
 
-footer p
-{
+footer p {
 	margin: 0;
 	color: firebrick;
 }
 
-#albums
-{
+#albums {
 	width: 25%;
 	padding-left: 5%;
 	float: left;
 }
 
-#albums ul li
-{
+#albums ul li {
 	list-style-type: none;
 }
 
-#albums ul li img
-{
+#albums ul li img {
 	width: 50%;
 	margin-top: 9%;
 	box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
 }
 
-#multimedia
-{
+#multimedia {
 	width: 55%;
 	border-radius: 2%;
 	padding-top: 2%;
 	box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
 	float: left;
-	background-image: linear-gradient(to bottom, hsl(0,80%,50%), #bada55);
+	background-image: linear-gradient(to bottom, hsl(0, 80%, 50%), #bada55);
 }
 
-table
-{
+table {
 	width: 100%;
 }
 
-table th
-{
+table th {
 	text-transform: uppercase;
 }
 
-tbody th:nth-child(odd)
-{
+tbody th:nth-child(odd) {
 	background-color: #868585;
 }
 
-tbody tr:
-{
-	opacity: 0.6, filter alpha(opacity=6);
+tbody tr {
+	opacity: 0.6;
 }
 
-audio
-{
+audio {
 	width: 100%;
 }
 
-form
-{
+form {
 	width: 100%;
 	margin: 0;
 	text-align: center;
 }
 
-legend
-{
+legend {
 	font-size: 1.5em;
 	font-weight: bold;
 }
 
-fieldset
-{
+fieldset {
 	border: solid 2px #009D22;
 	width: 70%;
 	margin: auto;
@@ -252,8 +202,7 @@ fieldset
 	background-image: linear-gradient(to bottom, hsl(0, 80%, 50%), #bada55);
 }
 
-input, select, textarea
-{
+input, select, textarea {
 	border: solid 1px rgb(0, 0, 0);
 	margin: 5px;
 	padding: 5px 30px 5px 50px;
@@ -263,29 +212,24 @@ input, select, textarea
 	border-radius: 5px;
 }
 
-input: focus, textarea: focus
-{
+input:focus, textarea:focus {
 	box-shadow: 6px 6px 10px #2eef1e;
 }
 
-select
-{
+select {
 	width: 35%;
 }
 
-input[type=date]
-{
+input[type=date] {
 	width: 25%;
 }
 
 input[type=checkbox],
-input[type=radio]
-{
+input[type=radio] {
 	width: 4%;
 }
 
-input[type=submit]: :hover
-{
+input[type=submit]:hover {
 	opacity: 1;
-	transition: opacity 0.5s Linear;
+	transition: opacity 0.5s linear;
 }

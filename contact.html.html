@@ -1,4 +1,4 @@
-<!-- website RadioGaga - Contact -->
+<!-- website RadioGaga - Single File Home & Contact Views -->
 <!DOCTYPE html>
 <html lang="nl">
 	<head>
@@ -9,10 +9,10 @@
 		<meta name="robots" content="all">
 		<meta name="language" content="Dutch">
 		<meta name="author" content="Cesco Noce">
-		<meta name="description" content="RadioGaga contact">
-		<meta name="keywords" content="RadioGaga, Contact, Muziek">
+		<meta name="description" content="RadioGaga marketing en contact">
+		<meta name="keywords" content="RadioGaga, Muziek, Playlist, Contact">
 		<meta name="copyright" content="copyright">
-		<title>RadioGAGA — Contact</title>
+		<title>RadioGAGA</title>
 		<style>
 			.rg-header {
 				position: relative;
@@ -22,15 +22,24 @@
 				border-bottom: 1px solid rgba(17, 24, 39, 0.08);
 				box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
 			}
+			.rg-header nav,
+			.rg-header nav ul,
+			.rg-header nav li {
+				width: auto !important;
+				max-width: none !important;
+				height: auto !important;
+				float: none !important;
+				background: none !important;
+			}
 			.rg-nav-list {
 				list-style: none;
-				margin: 0;
-				padding: 14px 24px;
-				display: flex;
-				flex-wrap: wrap;
-				justify-content: center;
-				align-items: center;
-				gap: 12px;
+				margin: 0 auto !important;
+				padding: 14px 24px !important;
+				display: flex !important;
+				flex-wrap: nowrap !important;
+				justify-content: center !important;
+				align-items: center !important;
+				gap: 12px !important;
 			}
 			.rg-nav-link {
 				display: inline-flex;
@@ -43,8 +52,9 @@
 				font-weight: 600;
 				letter-spacing: 0.01em;
 				text-decoration: none;
+				white-space: nowrap;
 				color: #1f2937;
-				background: rgba(255, 255, 255, 0.9);
+				background: rgba(255, 255, 255, 0.92);
 				border: 1px solid rgba(17, 24, 39, 0.12);
 				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 				transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
@@ -84,9 +94,15 @@
 				color: #ffffff;
 				box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
 			}
+			.rg-view {
+				display: none;
+			}
+			.rg-view.is-active {
+				display: block;
+			}
 			.rg-contact-wrap {
 				max-width: 640px;
-				margin: 48px auto 110px;
+				margin: 40px auto 110px;
 				padding: 0 20px;
 			}
 			.rg-contact-card {
@@ -163,6 +179,17 @@
 				box-shadow: 0 12px 28px rgba(17, 24, 39, 0.28);
 				outline: none;
 			}
+			@media (max-width: 600px) {
+				.rg-nav-list {
+					flex-wrap: wrap !important;
+					padding: 10px 12px !important;
+					gap: 8px !important;
+				}
+				.rg-nav-link {
+					padding: 7px 14px;
+					font-size: 0.85rem;
+				}
+			}
 		</style>
 	</head>
 
@@ -170,37 +197,56 @@
 		<header class="rg-header">
 			<nav aria-label="Hoofdmenu">
 				<ul class="rg-nav-list">
-					<li><a class="rg-nav-link rg-nav-link--home" href="contact.html.html">Home</a></li>
+					<li><a class="rg-nav-link rg-nav-link--home" href="#home" data-view="home">Home</a></li>
 					<li><a class="rg-nav-link" href="playlist.html">Playlist</a></li>
 					<li><a class="rg-nav-link rg-nav-link--formulier" href="formulier.html">Formulier</a></li>
-					<li><a class="rg-nav-link" href="contact.html">Contact</a></li>
+					<li><a class="rg-nav-link" href="#contact" data-view="contact">Contact</a></li>
 				</ul>
 			</nav>
 			<div id="logo">
-				<a href="contact.html.html">
+				<a href="#home" data-view="home">
 					<img width="200" src="Images/logo.png" alt="het logo">
 				</a>
 			</div>
 		</header>
 
 		<main>
-			<div class="rg-contact-wrap">
-				<section class="rg-contact-card" aria-label="Contactgegevens">
-					<h1>Contact</h1>
-					<p>Heb je een vraag, suggestie voor de playlist of wil je contact opnemen? Je kunt mij bereiken via onderstaande gegevens of het formulier invullen.</p>
-					<ul class="rg-contact-list">
-						<li><strong>Naam:</strong> Cesco Noce</li>
-						<li><strong>E-mail:</strong> <a href="mailto:cesconoce07@gmail.com">cesconoce07@gmail.com</a></li>
-						<li><strong>Locatie:</strong> Nederland</li>
-						<li><strong>Bericht sturen:</strong> <a href="formulier.html">Ga naar het formulier</a></li>
-					</ul>
-				</section>
-			</div>
+			<!-- Pagina 1: Home (draaiende plaat) -->
+			<section id="view-home" class="rg-view is-active" aria-label="Home">
+				<div id="disc">
+					<div id="center">
+						<a href="#home" data-view="home" aria-label="RadioGAGA">
+							<img src="Images/logo.png" alt="het logo" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
+						</a>
+					</div>
+				</div>
 
-			<div id="pager">
-				<a id="vorige" class="rg-pager-btn rg-pager-btn--prev" href="formulier.html" aria-label="Vorige: Formulier">&lt;</a>
-				<a id="volgende" class="rg-pager-btn rg-pager-btn--next" href="contact.html.html" aria-label="Volgende: Home">&gt;</a>
-			</div>
+				<div id="pager-home">
+					<a id="vorige-home" class="rg-pager-btn rg-pager-btn--prev" href="#contact" data-view="contact" aria-label="Vorige: Contact">&lt;</a>
+					<a id="volgende-home" class="rg-pager-btn rg-pager-btn--next" href="playlist.html" aria-label="Volgende: Playlist">&gt;</a>
+				</div>
+			</section>
+
+			<!-- Pagina 2: Contact -->
+			<section id="view-contact" class="rg-view" aria-label="Contact">
+				<div class="rg-contact-wrap">
+					<div class="rg-contact-card">
+						<h1>Contact</h1>
+						<p>Heb je een vraag, suggestie voor de playlist of wil je contact opnemen? Je kunt mij bereiken via onderstaande gegevens of het formulier invullen.</p>
+						<ul class="rg-contact-list">
+							<li><strong>Naam:</strong> Cesco Noce</li>
+							<li><strong>E-mail:</strong> <a href="mailto:cesconoce07@gmail.com">cesconoce07@gmail.com</a></li>
+							<li><strong>Locatie:</strong> Nederland</li>
+							<li><strong>Bericht sturen:</strong> <a href="formulier.html">Ga naar het formulier</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div id="pager-contact">
+					<a id="vorige-contact" class="rg-pager-btn rg-pager-btn--prev" href="formulier.html" aria-label="Vorige: Formulier">&lt;</a>
+					<a id="volgende-contact" class="rg-pager-btn rg-pager-btn--next" href="#home" data-view="home" aria-label="Volgende: Home">&gt;</a>
+				</div>
+			</section>
 		</main>
 
 		<footer style="position:fixed;bottom:0;left:0;right:0;width:100%;padding:12px 10px;text-align:center;z-index:50;pointer-events:auto;">
@@ -217,5 +263,36 @@
 			</div>
 			<p style="margin:0;">copyright &copy; 2017 <i>Ontworpen door: Cesco</i> — alle rechten voorbehouden.</p>
 		</footer>
+
+		<script>
+			(function () {
+				var homeView = document.getElementById("view-home");
+				var contactView = document.getElementById("view-contact");
+
+				function showView(viewName) {
+					var isContact = viewName === "contact";
+					homeView.classList.toggle("is-active", !isContact);
+					contactView.classList.toggle("is-active", isContact);
+					document.title = isContact ? "RadioGAGA — Contact" : "RadioGAGA";
+				}
+
+				document.addEventListener("click", function (event) {
+					var trigger = event.target.closest("[data-view]");
+					if (!trigger) return;
+					event.preventDefault();
+					var targetView = trigger.getAttribute("data-view");
+					showView(targetView);
+					if (window.location.hash !== "#" + targetView) {
+						window.location.hash = targetView;
+					}
+				});
+
+				window.addEventListener("hashchange", function () {
+					showView(window.location.hash === "#contact" ? "contact" : "home");
+				});
+
+				showView(window.location.hash === "#contact" ? "contact" : "home");
+			})();
+		</script>
 	</body>
 </html>

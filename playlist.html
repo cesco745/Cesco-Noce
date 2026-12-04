@@ -1,97 +1,131 @@
-<!-- website RadioGaga -->
+<!-- website RadioGaga - Playlist -->
 <!DOCTYPE html>
-<html land="nl">
+<html lang="nl">
 	<head>
-		<meta charset="UTF-8"/>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<link rel="stylesheet" href="styles.css">
+		<link rel="stylesheet" href="responsive.css">
 		<meta name="robots" content="all">
 		<meta name="language" content="Dutch">
 		<meta name="author" content="Omar Abo Mohammad">
-		<meta name="descripion" content="RadioGaga marketing"/>
+		<meta name="description" content="RadioGaga marketing">
 		<meta name="keywords" content="RadioGaga, Muziek, Playlist">
 		<meta name="copyright" content="copyright">
-		<title>RadioGAGA</title>
+		<title>RadioGAGA - Playlist</title>
 	</head>
-	<body>
-		<nav>
-			<ul>
-				<li><a href="index.html">Home</a></li>
-				<li><a href="playlist.html">playlist</a></li>
-				<li><a href="formulier.html">Formulier</a></li>			
-				<li><a href="contact.html">Contact</a></li>
-			</ul>
-		</nav>
-		<div id="logo">
-		</div>
+
+	<body id="top">
+		<header>
+			<nav aria-label="Hoofdmenu">
+				<ul>
+					<li><a href="contact.html.html">Home</a></li>
+					<li><a href="playlist.html">playlist</a></li>
+					<li><a href="formulier.html">Formulier</a></li>
+					<li><a href="contact.html.html#contact">Contact</a></li>
+				</ul>
+			</nav>
+			<div id="logo">
+				<a href="contact.html.html">
+					<img src="Images/logo.png" width="200" alt="RadioGAGA logo">
+				</a>
+			</div>
+		</header>
+
 		<main>
-        </div>
-        <div id="pager">
-           <div id="vorige">
-             <a href="#top"> &lt; </a>
-        </div>
-        <div id="volgende">
-            <a href="Formulier.html"> &gt; </a>
-        </div>
+			<div id="pager">
+				<a id="vorige" href="contact.html.html" aria-label="Vorige: Home" style="position:fixed;top:45%;left:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&lt;</a>
+				<a id="volgende" href="formulier.html" aria-label="Volgende: Formulier" style="position:fixed;top:45%;right:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2rem;font-weight:bold;text-decoration:none;box-shadow:4px 4px 15px rgba(0,0,0,0.4);">&gt;</a>
+			</div>
+
 			<div id="albums">
-            <ul>
-                <li>
-                    <a onclick="document.getElementById('album-1').style.display='block';document.getElementById('album-2').style.display='none';document.getElementById('album-3').style.display='none';"><img src="image/album-1.jpg"></a>
-                </li>
-                <li>
-                    <a onclick="document.getElementById('album-1').style.display='none';document.getElementById('album-2').style.display='block';document.getElementById('album-3').style.display='none';"><img src="image/album-2.jpg"></a>
-                </li>
-                <li>
-                    <a onclick="document.getElementById('album-1').style.display='none';document.getElementById('album-2').style.display='none';document.getElementById('album-3').style.display='block';"><img src="image/album-3.jpg"></a>
-                </li>
-            </ul>
-            </div><!-- einde albums -->
-            <div id="multimedia">
-                <div id="album-1" style='display:block'>
-                    <video controls width="80%" preload poster="images/album-1.jpg">
-                        <source src="videos/trailer.webm" type="video/webm">
-                        <source src="videos/trailer.ogv" type="video/ogg">
-                        <source src="videos/trailer.mp4" type="video/mp4">
-                    </video>
-            </div> <!-- einde album-1-->
-        </main>
-        <table>
-            <thead>
-                <tr>
-                    <th>Track</th><th>Titel</th><th>Tijd</th><th>Play</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Titel</td>
-                    <td>02:08</td>
-                    <td>
-                        <a onclick="document.getElementById('audio').src='muziek/2121.mp3'v=document.getElementById('audio';v.play();"></a>
-                    </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Titel</td>
-                    <td>02:08</td>
-                    <td>
-                        <a onclick="document.getElementById('audio').src='muziek/2121.mp3'v=document.getElementById('audio';v.play();"></a>
-                    </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Titel</td>
-                    <td>03:18</td>
-                    <td>
-                        <a onclick="document.getElementById('audio').src='muziek/2121.mp3'v=document.getElementById('audio';v.play();"></a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <footer>
-        	<a href="#top"><img src="images/twitter.png" alt="x"></a>
-        	<a href="#top"><img src="images/youtube.png" alt="x"></a>
-        	<a href="#top"><img src="images/facebook.png" alt="x"></a>
-        	<p>copyright &copy; 2017 <i>Ontworpen door: Omar</i>alle rechten voorbehouden.</p>
-        </footer>
+				<ul>
+					<li>
+						<a href="#album-1" onclick="document.getElementById('album-1').style.display='block';document.getElementById('album-2').style.display='none';document.getElementById('album-3').style.display='none';return false;"><img src="Images/album-1.jpg" alt="Album 1"></a>
+					</li>
+					<li>
+						<a href="#album-2" onclick="document.getElementById('album-1').style.display='none';document.getElementById('album-2').style.display='block';document.getElementById('album-3').style.display='none';return false;"><img src="Images/album-2.jpg" alt="Album 2"></a>
+					</li>
+					<li>
+						<a href="#album-3" onclick="document.getElementById('album-1').style.display='none';document.getElementById('album-2').style.display='none';document.getElementById('album-3').style.display='block';return false;"><img src="Images/album-3.jpg" alt="Album 3"></a>
+					</li>
+				</ul>
+			</div><!-- einde albums -->
+
+			<div id="multimedia">
+				<div id="album-1" style="display:block;">
+					<video controls width="80%" preload="metadata" poster="Images/album-1.jpg">
+						<source src="videos/trailer.webm" type="video/webm">
+						<source src="videos/trailer.ogv" type="video/ogg">
+						<source src="videos/trailer.mp4" type="video/mp4">
+					</video>
+				</div>
+				<div id="album-2" style="display:none;">
+					<video controls width="80%" preload="metadata" poster="Images/album-2.jpg">
+						<source src="videos/trailer.webm" type="video/webm">
+						<source src="videos/trailer.ogv" type="video/ogg">
+						<source src="videos/trailer.mp4" type="video/mp4">
+					</video>
+				</div>
+				<div id="album-3" style="display:none;">
+					<video controls width="80%" preload="metadata" poster="Images/album-3.jpg">
+						<source src="videos/trailer.webm" type="video/webm">
+						<source src="videos/trailer.ogv" type="video/ogg">
+						<source src="videos/trailer.mp4" type="video/mp4">
+					</video>
+				</div>
+			</div><!-- einde multimedia -->
+
+			<audio id="audio" controls style="display:none;"></audio>
+
+			<table>
+				<thead>
+					<tr>
+						<th>Track</th><th>Titel</th><th>Tijd</th><th>Play</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>1</td>
+						<td>Titel</td>
+						<td>02:08</td>
+						<td>
+							<button type="button" onclick="var a=document.getElementById('audio');a.style.display='block';a.src='muziek/2121.mp3';a.play();">Play</button>
+						</td>
+					</tr>
+					<tr>
+						<td>2</td>
+						<td>Titel</td>
+						<td>02:08</td>
+						<td>
+							<button type="button" onclick="var a=document.getElementById('audio');a.style.display='block';a.src='muziek/2121.mp3';a.play();">Play</button>
+						</td>
+					</tr>
+					<tr>
+						<td>3</td>
+						<td>Titel</td>
+						<td>03:18</td>
+						<td>
+							<button type="button" onclick="var a=document.getElementById('audio');a.style.display='block';a.src='muziek/2121.mp3';a.play();">Play</button>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</main>
+
+		<footer style="position:fixed;bottom:0;left:0;right:0;width:100%;padding:12px 10px;text-align:center;z-index:50;pointer-events:auto;">
+			<div class="social-links" style="position:relative;z-index:51;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:16px;width:100%;margin-bottom:6px;">
+				<a href="https://x.com" aria-label="Twitter" style="position:relative;z-index:52;display:inline-flex;align-items:center;justify-content:center;width:auto;cursor:pointer;">
+					<img src="Images/twitter.png" alt="Twitter" style="width:32px;height:32px;object-fit:contain;display:block;pointer-events:none;">
+				</a>
+				<a href="https://www.youtube.com" aria-label="YouTube" style="position:relative;z-index:52;display:inline-flex;align-items:center;justify-content:center;width:auto;cursor:pointer;">
+					<img src="Images/youtube.png" alt="YouTube" style="width:32px;height:32px;object-fit:contain;display:block;pointer-events:none;">
+				</a>
+				<a href="https://www.facebook.com" aria-label="Facebook" style="position:relative;z-index:52;display:inline-flex;align-items:center;justify-content:center;width:auto;cursor:pointer;">
+					<img src="Images/facebook.png" alt="Facebook" style="width:32px;height:32px;object-fit:contain;display:block;pointer-events:none;">
+				</a>
+			</div>
+			<p style="margin:0;">Copyright &copy; 2017 <i>Ontworpen door: Cesco</i> — Alle rechten voorbehouden.</p>
+		</footer>
 	</body>
 </html>

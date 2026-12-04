@@ -20,7 +20,7 @@
 			<nav aria-label="Hoofdmenu">
 				<ul>
 					<li><a href="contact.html.html">Home</a></li>
-					<li><a href="playlist.html">Playlist</a></li>
+					<li><a href="playlist.html">playlist</a></li>
 					<li><a href="formulier.html">Formulier</a></li>
 					<li><a href="contact.html">Contact</a></li>
 				</ul>
@@ -32,7 +32,7 @@
 			</div>
 		</header>
 
-		<main>
+		<main style="position:relative;min-height:70vh;">
 			<form name="formulier" action="mailto:postmaster@radiogaga.com" method="post">
 				<fieldset>
 					<legend>Bestel gratis kaarten</legend>
@@ -51,7 +51,7 @@
 					<select required name="concerter" id="concerter">
 						<option value="0">Kies een concert</option>
 						<option value="Manu Chau">Manu Chau</option>
-						<option value="Evanescence">Evanescence</option>
+						<option value="Evanescene">Evanescene</option>
 						<option value="Sade">Sade</option>
 					</select>
 					<br>
@@ -72,28 +72,4 @@
 			</form>
 
 			<div id="pager">
-				<div id="vorige">
-					<a href="playlist.html" aria-label="Vorige: Playlist">&lt;</a>
-				</div>
-				<div id="volgende">
-					<a href="contact.html" aria-label="Volgende: Contact">&gt;</a>
-				</div>
-			</div>
-		</main>
-
-		<footer style="position:fixed;bottom:0;left:0;right:0;width:100%;padding:12px 10px;text-align:center;z-index:3;">
-			<div class="social-links" style="display:flex;flex-direction:row;justify-content:center;align-items:center;gap:16px;width:100%;margin-bottom:6px;">
-				<a href="#top" aria-label="Twitter" style="display:inline-flex;align-items:center;justify-content:center;width:auto;">
-					<img src="Images/twitter.png" alt="Twitter" style="width:32px;height:32px;object-fit:contain;display:block;">
-				</a>
-				<a href="#top" aria-label="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:auto;">
-					<img src="Images/youtube.png" alt="YouTube" style="width:32px;height:32px;object-fit:contain;display:block;">
-				</a>
-				<a href="#top" aria-label="Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:auto;">
-					<img src="Images/facebook.png" alt="Facebook" style="width:32px;height:32px;object-fit:contain;display:block;">
-				</a>
-			</div>
-			<p style="margin:0;">Copyright &copy; 2017 <i>Ontworpen door: Omar</i> — Alle rechten voorbehouden.</p>
-		</footer>
-	</body>
-</html>
+				<a id="vorige" href="playlist.html" aria-label="Vorige: Playlist" style="position:fixed;top:45%;left:3%;z-index:10;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#ffffff;color:#111827;font-size:2
